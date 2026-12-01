@@ -10,8 +10,10 @@ npm run build:single
 npx vite preview --outDir dist-single
 ```
 
-One HTML file, no backend, no database. (Opening it via `file://` will not work
-— browsers block ES modules from the filesystem.)
+One HTML file, no backend, no database. All the code is inlined into the page,
+so you can also simply double-click `frontend/dist-single/cleanshift-demo.html`
+to open it straight from disk. Changes are kept in your browser's storage;
+**Reset demo data** in the top bar puts everything back.
 
 ## 1.2 The full stack (React + PHP + MySQL)
 
@@ -36,7 +38,7 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-Open <http://localhost:5173> and sign in with the accounts in §1. The Vite dev
+Open <http://localhost:5173> and sign in with the accounts in §2. The Vite dev
 server proxies `/api` to port 8080, so the browser sees a single origin.
 
 Useful extras:
@@ -56,7 +58,9 @@ origin, or set `CORS_ORIGINS` in `.env` to the front end's origin.
 
 # 2. Try it
 
-## Hosted demo (nothing to install)
+## Demo accounts
+
+These work in both the demo file (§1.1) and the full stack (§1.2).
 
 | Account | Role | Password |
 |---|---|---|
@@ -68,6 +72,7 @@ The sign-in screen has one-click buttons for all three — no typing needed.
 
 ## Run the real stack locally
 
-Needs PHP 8.1+ and MySQL 8 / MariaDB 10.4+ (XAMPP is enough), plus Node 18+ for the front end.
+Needs PHP 8.1+ and MySQL 8 / MariaDB 10.4+ (XAMPP is enough), plus Node 18+ for
+the front end. Step-by-step instructions are in §1.2.
 
 ---

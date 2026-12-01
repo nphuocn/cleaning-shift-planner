@@ -7,6 +7,8 @@ suddenly about to be missed.**
 React + TypeScript front end, PHP 8 REST API, MySQL/MariaDB database.
 All data is fictitious; nothing connects to a real system.
 
+**To run it and sign in, see [INSTRUCTION.md](INSTRUCTION.md).**
+
 ---
 
 ## 1. The problem I chose
