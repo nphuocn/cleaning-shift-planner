@@ -1,0 +1,17 @@
+# Local configuration (copy .env.example to .env)
+.env
+
+# Front-end
+frontend/node_modules/
+frontend/dist/
+frontend/dist-single/
+frontend/.vite/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

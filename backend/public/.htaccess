@@ -1,0 +1,23 @@
+# Apache (XAMPP / MAMP) front-controller rewrite.
+# Point a VirtualHost or an Alias at this directory.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Let real files through untouched.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else is handled by the API front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Authorization headers must survive CGI/FastCGI setups.
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
