@@ -6,7 +6,7 @@
  */
 
 import type { Candidate, CandidateBuckets, Finding } from '../types';
-import { type Db, type DbShift, addDays, isoWeekday, mondayOf, parse, startOfDay } from './data';
+import { type Db, type DbShift, addDays, mondayOf, parse, startOfDay } from './data';
 
 export const RULES = {
   TRAVEL_BUFFER_SAME_ZONE: 20,
@@ -402,5 +402,3 @@ export function findSubstitutes(db: Db, shift: DbShift): CandidateBuckets {
   return { available, needs_override: needsOverride, blocked };
 }
 
-/** Monday-based week index used by the planner header. */
-export const weekdayIndex = isoWeekday;

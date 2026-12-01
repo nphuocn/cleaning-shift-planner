@@ -143,14 +143,6 @@ final class Validator
         return $parsed;
     }
 
-    public function optionalDateTime(string $field): ?DateTimeImmutable
-    {
-        if (!$this->has($field)) {
-            return null;
-        }
-        return $this->requiredDateTime($field);
-    }
-
     public static function parseDateTime(string $value): ?DateTimeImmutable
     {
         $value = trim($value);

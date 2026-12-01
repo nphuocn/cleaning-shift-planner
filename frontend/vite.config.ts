@@ -9,8 +9,9 @@ declare const process: { env: Record<string, string | undefined> };
  * Two build modes:
  *
  *   default  - talks to the PHP API (proxied in dev so the browser sees one origin)
- *   demo     - `vite build --mode demo` sets VITE_DEMO_MODE=1, which swaps the
- *              HTTP client for the in-browser mock backend. That is what the
+ *   demo     - `vite build --mode demo` defines __DEMO_MODE__ = true (below),
+ *              which makes src/api/index.ts swap the HTTP client for the
+ *              in-browser mock backend. That is what the
  *              hosted, zero-install demo is built from.
  */
 export default defineConfig(({ mode }) => ({

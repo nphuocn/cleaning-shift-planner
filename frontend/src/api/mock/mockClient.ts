@@ -20,7 +20,6 @@ import {
   type AuditEntry,
   type AuthUser,
   type Bootstrap,
-  type Candidate,
   type CandidateBuckets,
   type Coverage,
   type DemoAccount,
@@ -47,7 +46,6 @@ import {
   mondayOf,
   parse,
   showcaseDay,
-  startOfDay,
 } from './data';
 import { OVERRIDE_FOR_CODE, RULES, evaluateConflicts, findSubstitutes, withSeverity } from './rules';
 
@@ -1386,8 +1384,3 @@ export class MockApiClient implements ApiClient {
   }
 }
 
-/** Exposed so the planner header can highlight the engineered test day. */
-export const demoShowcaseDay = (): string => fmtDate(showcaseDay());
-export const demoStartOfDay = startOfDay;
-export const demoCandidateLabel = (candidate: Candidate): string =>
-  `${candidate.full_name} (${candidate.score})`;
